@@ -1,0 +1,80 @@
+                                                   The Jenner System             08:23 Thursday, December 31, 2026     1
+
+                                                 The LOGISTIC Procedure
+
+                                                   Model Information             
+
+                                      Data Set                   WORK.PVA        
+                                      Response Variable          target_b        
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+
+                                           Number of Observations Read     60
+                                           Number of Observations Used     60
+
+
+                                                    Response Profile      
+
+                                              Ordered                Total
+                                                Value  target_b  Frequency
+
+                                                    1         0         28
+                                                    2         1         32
+
+                                           Probability modeled is target_b=1.
+
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                  Model Fit Statistics      
+
+                                                                   Intercept
+                                                       Intercept         and
+                                            Criterion       Only  Covariates
+                                            ---------  ---------  ----------
+                                            AIC           84.911      85.923
+                                            SC            87.005      94.300
+                                            -2 Log L      82.911      77.923
+
+
+                                        Testing Global Null Hypothesis: BETA=0     
+
+                                    Test              Chi-Square     DF  Pr > ChiSq
+                                    ----------------  ----------  -----  ----------
+                                    Likelihood Ratio      4.9880      3      0.1727
+                                    Score                 4.8852      3      0.1804
+                                    Wald                  4.6787      3      0.1969
+
+
+                                       Analysis of Maximum Likelihood Estimates                
+
+                                                               Standard        Wald            
+                        Parameter                DF  Estimate     Error  Chi-Square  Pr > ChiSq
+                        --------------------  -----  --------  --------  ----------  ----------
+                        Intercept                 1   -1.1893    0.9457      1.5814      0.2086
+                        pep_star                  1    1.0111    0.5519      3.3556      0.0670
+                        recent_avg_gift_amt       1    0.0197    0.0288      0.4668      0.4945
+                        frequency_status_97n      1    0.1155    0.2264      0.2602      0.6100
+
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant   65.5  Somers' D  0.311
+                             Percent Discordant   34.4  Gamma      0.312
+                             Percent Tied          0.1  Tau-a      0.158
+                             Pairs                 896  c          0.656
+
+
+                            Odds Ratio Estimates and Profile-Likelihood Confidence Intervals
+
+                            Effect                  Unit  Estimate  95% Confidence Limits
+                            --------------------  ------  --------  ----------  ---------
+                            pep_star              1.0000     2.749       0.946      8.356
+                            recent_avg_gift_amt   1.0000     1.020       0.964      1.081
+                            frequency_status_97n  1.0000     1.122       0.716      1.756
+

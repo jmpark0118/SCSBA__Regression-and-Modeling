@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_chapter3_missing_indicators",
+  "source_file": "CODE&RESULT/CHAPTER3_EXERCISE.sas",
+  "source_blob_sha": "b0f18c2b78adab82c23422280bc209e9edf7adfb",
+  "source_commit": "24ac40fd9b6e8db5ee283fd3c63efef35fd893b6",
+  "notes": "NO.1 block (lines 11-44): missing-indicator arrays, PROC RANK, SORT, STDIZE, MEANS on 60 mock PVA rows (pmlr.pva built in autoexec)"
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_chapter3_empirical_logit",
+  "source_file": "CODE&RESULT/CHAPTER3_EXERCISE.sas",
+  "source_blob_sha": "b0f18c2b78adab82c23422280bc209e9edf7adfb",
+  "source_commit": "24ac40fd9b6e8db5ee283fd3c63efef35fd893b6",
+  "notes": "empirical-logit block (lines 222-258): RANK groups=10, MEANS, elogit DATA step, two SGPLOTs; script prefixed with a one-line pva1 DATA step standing in for earlier steps"
+}

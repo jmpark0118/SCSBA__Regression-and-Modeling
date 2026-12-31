@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course's PVA data, which is not in the repo */
+5          libname pmlr '.';
+NOTE: Libref PMLR was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_e6ae73e3276640bdae52fac1cfa19988
+6          data pmlr.pva;
+7             input target_b pep_star recent_avg_gift_amt frequency_status_97nk lifetime_gift_range donor_age income_group wealth_rating recent_response_prop cluster_code :$2.;
+8             datalines;
+69         ;
+70         run;
+
+NOTE: The data set PMLR.PVA has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data pva(drop=i);
+73            set pmlr.pva;
+74            /* name the missing indicator variables */
+75            array mi{*} mi_DONOR_AGE mi_INCOME_GROUP
+76                        mi_WEALTH_RATING;
+77            /* select variables with missing values */
+78            array x{*} DONOR_AGE INCOME_GROUP WEALTH_RATING;
+79            do i=1 to dim(mi);
+80               mi{i}=(x{i}=.);
+81            end;
+82         run;
+
+NOTE: There were 60 observations read from the data set PMLR.PVA.
+NOTE: The data set WORK.PVA has 60 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84         proc rank data=pva out=pva groups=3;
+85            var recent_response_prop recent_avg_gift_amt;
+86            ranks grp_resp grp_amt;
+87         run;
+
+NOTE: There were 60 observations read from the data set WORK.PVA.
+NOTE: The data set WORK.PVA has 60 observations and 15 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+88
+89         proc sort data=pva out=pva;
+90            by grp_resp grp_amt;
+91         run;
+NOTE: There were 60 observations read from the data set WORK.PVA.
+NOTE: The data set WORK.PVA has 60 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         proc stdize data=pva method=median
+94                     reponly out=pva1;
+95            by grp_resp grp_amt;
+96            var DONOR_AGE INCOME_GROUP WEALTH_RATING;
+97         run;
+NOTE: The data set WORK.PVA1 has 60 observations and 15 variables.
+NOTE: PROCEDURE STDIZE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98
+99         options nolabel;
+100        proc means data=pva1 median;
+101           class grp_resp grp_amt;
+102           var DONOR_AGE INCOME_GROUP WEALTH_RATING;
+103        run;
+NOTE: There were 60 observations read from the data set WORK.PVA1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+104        options label;
+105

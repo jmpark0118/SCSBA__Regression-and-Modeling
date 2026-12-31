@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-31T08:23:33.380765Z",
+  "_captured_run_id": "r_e6ae73e3276640bdae52fac1cfa19988",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PMLR.PVA has 60 observations and 10 variables.",
+    "NOTE: PROCEDURE MEANS used (Total process time):",
+    "NOTE: There were 60 observations read from the data set"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
