@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_chapter2_logistic",
+  "source_file": "CODE&RESULT/CHAPTER2-EXERCISE.sas",
+  "source_blob_sha": "ad7f9b7f9e55e906f54183b32d91ee01464df14c",
+  "source_commit": "24ac40fd9b6e8db5ee283fd3c63efef35fd893b6",
+  "notes": "Chapter 2 exercise: PROC LOGISTIC with effect and odds-ratio plots plus a SCORE statement, run on 60 mock PVA rows from the autoexec"
+}

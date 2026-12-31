@@ -1,0 +1,44 @@
+                                                   The Jenner System             08:23 Thursday, December 31, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                            N
+                              grp_resp         grp_amt    Obs    Variable               Median
+                          --------------------------------------------------------------------
+                                     0               0      9    donor_age          65.0000000
+                                                                 income_group        2.0000000
+                                                                 wealth_rating       3.0000000
+
+                                                     1      4    donor_age          46.0000000
+                                                                 income_group        3.0000000
+                                                                 wealth_rating       4.0000000
+
+                                                     2      7    donor_age          54.0000000
+                                                                 income_group        5.0000000
+                                                                 wealth_rating       5.0000000
+
+                                     1               0      4    donor_age          70.0000000
+                                                                 income_group        4.0000000
+                                                                 wealth_rating       7.0000000
+
+                                                     1      7    donor_age          40.0000000
+                                                                 income_group        3.5000000
+                                                                 wealth_rating       3.0000000
+
+                                                     2      9    donor_age          43.0000000
+                                                                 income_group        2.0000000
+                                                                 wealth_rating       5.0000000
+
+                                     2               0      6    donor_age          49.0000000
+                                                                 income_group        2.0000000
+                                                                 wealth_rating       3.0000000
+
+                                                     1     10    donor_age          55.0000000
+                                                                 income_group        5.0000000
+                                                                 wealth_rating       4.0000000
+
+                                                     2      4    donor_age          43.5000000
+                                                                 income_group        4.0000000
+                                                                 wealth_rating       6.0000000
+                          --------------------------------------------------------------------
+

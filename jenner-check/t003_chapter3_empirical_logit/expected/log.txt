@@ -1,0 +1,104 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the course's PVA data, which is not in the repo */
+5          libname pmlr '.';
+NOTE: Libref PMLR was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_7d2fc2c8c27e4b42bf6fe06e063e1567
+6          data pmlr.pva;
+7             input target_b pep_star recent_avg_gift_amt frequency_status_97nk lifetime_gift_range donor_age income_group wealth_rating recent_response_prop cluster_code :$2.;
+8             datalines;
+69         ;
+70         run;
+
+NOTE: The data set PMLR.PVA has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+71
+72         data pva1; set pmlr.pva; run;
+
+NOTE: There were 60 observations read from the data set PMLR.PVA.
+NOTE: The data set WORK.PVA1 has 60 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         %let var = LIFETIME_GIFT_RANGE;
+75         proc rank data=pva1 groups=10 out=out;
+76            var &var;
+77            ranks bin;
+78         run;
+
+NOTE: There were 60 observations read from the data set WORK.PVA1.
+NOTE: The data set WORK.OUT has 60 observations and 11 variables.
+NOTE: PROCEDURE RANK used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         proc means data=out noprint nway;
+81            class bin;
+82            var target_b &var;
+83            output out=bins sum(target_b)=target_b
+84                   mean(&var)=&var;
+85         run;
+NOTE: There were 60 observations read from the data set WORK.OUT.
+NOTE: The data set WORK.BINS has 10 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86
+87         data bins;
+88            set bins;
+89            elogit=log((target_b+(sqrt(_FREQ_ )/2))/
+90                   ( _FREQ_ -target_b+(sqrt(_FREQ_ )/2)));
+91         run;
+
+NOTE: There were 10 observations read from the data set WORK.BINS.
+NOTE: The data set WORK.BINS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92
+93         proc sgplot data = bins;
+94            reg y=elogit x=&var /
+95                curvelabel="Linear Relationship?"
+96         	   curvelabelloc=outside
+97         	   lineattrs=(color=ligr);
+98            series y=elogit x=&var;
+99            title "Empirical Logit against &var";
+100        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+101
+102        proc sgplot data = bins;
+103           reg y=elogit x=bin /
+104               curvelabel="Linear Relationship?"
+105        	   curvelabelloc=outside
+106        	   lineattrs=(color=ligr);
+107           series y=elogit x=bin;
+108           title "Empirical Logit against Binned &var";
+109        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+110
